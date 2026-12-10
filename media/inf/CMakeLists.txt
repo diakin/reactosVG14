@@ -17,6 +17,7 @@ list(APPEND INF_FILES
     kscaptur.inf
     legcydrv.inf
     machine.inf
+    pciids.inf
     monitor.inf
     msmouse.inf
     mshdc.inf
