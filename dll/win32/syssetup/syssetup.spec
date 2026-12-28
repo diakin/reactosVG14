@@ -77,12 +77,12 @@
 @ stub SetupSetSetupInfo
 @ stub SetupShellSettings
 @ stdcall SetupStartService(wstr long)
-@ stub SetupUnregisterOsComponent
+@ stub SetupUnRegisterOsComponent
 @ stdcall StorageCoInstaller(long ptr ptr ptr)
 @ stub SystemUpdateUserProfileDirectory
 @ stdcall TapeClassInstaller(long ptr ptr)
 @ stdcall TapePropPageProvider(ptr ptr long)
-@ stdcall TerminateSetupActionLog()
+@ stdcall TerminateSetupLog()
 @ stub UpdatePnpDeviceDrivers
 @ stub UpgradePrinters
 @ stub ViewSetupActionLog

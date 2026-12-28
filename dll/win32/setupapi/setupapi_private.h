@@ -65,6 +65,22 @@ WINE_DEFAULT_DEBUG_CHANNEL(setupapi);
 
 #define CMP_MAGIC  0x01234567
 
+typedef DWORD
+(CALLBACK* CLASS_INSTALL_PROC) (
+    IN DI_FUNCTION InstallFunction,
+    IN HDEVINFO DeviceInfoSet,
+    IN PSP_DEVINFO_DATA DeviceInfoData OPTIONAL);
+typedef BOOL
+(WINAPI* DEFAULT_CLASS_INSTALL_PROC) (
+    IN HDEVINFO DeviceInfoSet,
+    IN OUT PSP_DEVINFO_DATA DeviceInfoData);
+typedef DWORD
+(CALLBACK* COINSTALLER_PROC) (
+    IN DI_FUNCTION InstallFunction,
+    IN HDEVINFO DeviceInfoSet,
+    IN PSP_DEVINFO_DATA DeviceInfoData OPTIONAL,
+    IN OUT PCOINSTALLER_CONTEXT_DATA Context);
+
 struct DeviceInterface /* Element of DeviceInfo.InterfaceListHead */
 {
     LIST_ENTRY ListEntry;
@@ -183,6 +199,13 @@ struct DeviceInfo /* Element of DeviceInfoSet.ListHead */
     HMODULE hmodDevicePropPageProvider;
     PVOID pDevicePropPageProvider;
 
+    HMODULE ClassInstallerLibrary;
+    CLASS_INSTALL_PROC ClassInstaller;
+    LIST_ENTRY ClassCoInstallersListHead;
+    LIST_ENTRY DeviceCoInstallersListHead;
+    LONG CoInstallerCount;
+    ULONG Context;
+
     /* Variable size array (contains data for instanceId, UniqueId, DeviceDescription) */
     WCHAR Data[ANYSIZE_ARRAY];
 };
@@ -219,6 +242,13 @@ struct DeviceInfoSet /* HDEVINFO */
      * or NULL if related to local machine. Points into szData field at the
      * end of the structure */
     PCWSTR MachineName;
+
+    HMODULE ClassInstallerLibrary;
+    CLASS_INSTALL_PROC ClassInstaller;
+    LIST_ENTRY ClassCoInstallersListHead;
+    LIST_ENTRY DeviceCoInstallersListHead;
+    LONG CoInstallerCount;
+    ULONG Context;
 
     /* Variable size array (contains data for MachineName) */
     WCHAR szData[ANYSIZE_ARRAY];
