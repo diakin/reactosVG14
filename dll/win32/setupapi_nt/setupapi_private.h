@@ -451,34 +451,6 @@ typedef struct _INF_FILE
     struct _INF_FILE* Next;
 } INF_FILE, *PINF_FILE;
 
-typedef struct _PNF_HEADER
-{
-    WORD Ver;
-    WORD InfStyle;
-    DWORD Flags;
-    DWORD OffsetToSubstList;
-    WORD SubstValueCount;
-    WORD DatumCount;
-    DWORD InfVersionDataSize;
-    DWORD OffsetToVersionDataBlock;
-    FILETIME FileTime;
-    DWORD OffsetToStringTableDataBlock;
-    DWORD StringTableBlockSize;
-    DWORD SectionCount;
-    DWORD OffsetToSectionBlock;
-    DWORD InfSectionBlockSize;
-    DWORD OffsetToLineBlock;
-    DWORD InfLineBlockSize;
-    DWORD OffsetToValueBlock;
-    DWORD InfValueBlockSize;
-    DWORD OffsetToOsPath;
-    DWORD OsLoaderPathLen;
-    WORD HashArraySize;
-    WORD Locale;
-    DWORD SourcePathLen;
-    DWORD OriginalInfNameLen;
-} PNF_HEADER, *PPNF_HEADER;
-
 typedef struct _READ_TEXT_FILE_CONTEXT
 {
     PWCHAR Buffer;
@@ -664,7 +636,6 @@ PSTRING_TABLE WINAPI _pSpUtilsStringTableInitialize(DWORD ExtraDataSize);
 VOID WINAPI _pSpUtilsStringTableDestroy(PSTRING_TABLE StringTable);
 LONG WINAPI _pSpUtilsStringTableLookUpString(PSTRING_TABLE StringTable, LPWSTR String, DWORD* OutNumChars, DWORD* OutHash, PSTRING_ENTRY* OutEntry, DWORD Flags, PVOID ExtraData, DWORD ExtraDataSize);
 LONG WINAPI _pSpUtilsStringTableAddString(PSTRING_TABLE StringTable, LPWSTR InString, DWORD Flags, PVOID ExtraData, DWORD ExtraDataSize);
-PSTRING_TABLE WINAPI _pSpUtilsStringTableInitializeFromMemoryMappedFile(PVOID DataBlock, DWORD BlockSize, LCID Locale, DWORD ExtraDataCount);
 
 #endif
 

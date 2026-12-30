@@ -1243,32 +1243,6 @@ Finish:
     return RetOffset;
 }
 
-PSTRING_TABLE WINAPI _pSpUtilsStringTableInitializeFromMemoryMappedFile(PVOID DataBlock, DWORD BlockSize, LCID Locale, DWORD ExtraDataCount)
-{
-    PSTRING_TABLE StringTable;
-
-    StringTable = MyMalloc(sizeof(STRING_TABLE));//pSetupDebugMallocWithTag('SSHJ')
-    if (!StringTable)
-    {
-        ERR("_pSpUtilsStringTableInitializeFromMemoryMappedFile: StringTable is NULL\n");
-        return NULL;
-    }
-
-    StringTable->DataBlock = DataBlock;
-    StringTable->CurrentDataSize = BlockSize;
-    StringTable->MaxDataBlockSize = 0;
-    StringTable->PrivateResource.Mutex = NULL;
-    StringTable->PrivateResource.Event = NULL;
-    StringTable->ExtraDataSize = ExtraDataCount;
-
-    if ((Locale & 0x3FF) == 0x01F)
-        StringTable->Locale = 0x409;
-    else
-        StringTable->Locale = (WORD)Locale;
-
-    return StringTable;
-}
-
 #endif
 
 /* EOF */
